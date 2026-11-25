@@ -38,11 +38,11 @@ source install/setup.bash
 ```bash
 colcon build --packages-select my_cpp_pkg
 
-ros2 run my_cpp_pkg minimal_publisher		##**Terminal 1 – C++ Publisher**
-ros2 run my_cpp_pkg minimal_subscriber 		##**Terminal 2 – C++ Subscriber**
+ros2 run my_cpp_pkg minimal_publisher    ##**Terminal 1 – C++ Publisher**
+ros2 run my_cpp_pkg minimal_subscriber   ##**Terminal 2 – C++ Subscriber**
 
-ros2 run my_cpp_pkg minimal_server			##**Terminal 3 – C++ Service Server**
-ros2 run my_cpp_pkg minimal_client			##**Terminal 4 – C++ Service Client**
+ros2 run my_cpp_pkg minimal_server       ##**Terminal 3 – C++ Service Server**
+ros2 run my_cpp_pkg minimal_client       ##**Terminal 4 – C++ Service Client**
 ```
 
 ### Build and run python package:
@@ -53,8 +53,8 @@ colcon build --packages-select my_py_pkg
 ros2 run my_py_pkg minimal_publisher 	##**Terminal 1 – Python Publisher**
 ros2 run my_py_pkg minimal_subscriber   ##**Terminal 2 – Python Subscriber**
 
-ros2 run my_py_pkg minimal_server		##**Terminal 3 – Python Service Server**
-ros2 run my_py_pkg minimal_client		##**Terminal 4 – Python Service Client**
+ros2 run my_py_pkg minimal_server	##**Terminal 3 – Python Service Server**
+ros2 run my_py_pkg minimal_client	##**Terminal 4 – Python Service Client**
 ```
 
 ## Technologies Used
