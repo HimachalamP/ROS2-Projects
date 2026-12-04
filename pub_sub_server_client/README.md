@@ -28,15 +28,20 @@ Both C++ and Python implementations are organized as separate ROS 2 packages.
 
 ## Installation and Setup
 
+Create Python package : ```ros2 pkg create --build-type ament_python interface_params_launch```
+
+Create C++ package : ```ros2 pkg create --build-type ament_cmake interface_params_launch```
+
 ```bash
 cd workspace
-source install/setup.bash
 ```
 
 ### Build and run cpp package:
 
 ```bash
 colcon build --packages-select my_cpp_pkg
+
+source install/setup.bash
 
 ros2 run my_cpp_pkg minimal_publisher    ##**Terminal 1 – C++ Publisher**
 ros2 run my_cpp_pkg minimal_subscriber   ##**Terminal 2 – C++ Subscriber**
@@ -49,6 +54,8 @@ ros2 run my_cpp_pkg minimal_client       ##**Terminal 4 – C++ Service Client**
 
 ```bash
 colcon build --packages-select my_py_pkg
+
+source install/setup.bash
 
 ros2 run my_py_pkg minimal_publisher 	##**Terminal 1 – Python Publisher**
 ros2 run my_py_pkg minimal_subscriber   ##**Terminal 2 – Python Subscriber**
