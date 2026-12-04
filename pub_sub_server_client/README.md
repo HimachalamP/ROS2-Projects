@@ -28,15 +28,21 @@ Both C++ and Python implementations are organized as separate ROS 2 packages.
 
 ## Installation and Setup
 
-Create Python package : ```ros2 pkg create --build-type ament_python interface_params_launch```
+### Create package:
 
-Create C++ package : ```ros2 pkg create --build-type ament_cmake interface_params_launch```
+```
+cd workspace/src
+
+Create Python package : ```ros2 pkg create --build-type ament_python my_py_pkg```
+
+Create C++ package : ```ros2 pkg create --build-type ament_cmake my_cpp_pkg```
+```
+
+### Build and run cpp package:
 
 ```bash
 cd workspace
 ```
-
-### Build and run cpp package:
 
 ```bash
 colcon build --packages-select my_cpp_pkg
