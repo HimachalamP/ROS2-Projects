@@ -28,21 +28,32 @@ Both C++ and Python implementations are organized as separate ROS 2 packages.
 
 ## Installation and Setup
 
-```bash
-cd workspace
-source install/setup.bash
+### Create package:
+
+```
+cd workspace/src
+
+Create Python package : ```ros2 pkg create --build-type ament_python my_py_pkg```
+
+Create C++ package : ```ros2 pkg create --build-type ament_cmake my_cpp_pkg```
 ```
 
 ### Build and run cpp package:
 
 ```bash
+cd workspace
+```
+
+```bash
 colcon build --packages-select my_cpp_pkg
 
-ros2 run my_cpp_pkg minimal_publisher		##**Terminal 1 – C++ Publisher**
-ros2 run my_cpp_pkg minimal_subscriber 		##**Terminal 2 – C++ Subscriber**
+source install/setup.bash
 
-ros2 run my_cpp_pkg minimal_server			##**Terminal 3 – C++ Service Server**
-ros2 run my_cpp_pkg minimal_client			##**Terminal 4 – C++ Service Client**
+ros2 run my_cpp_pkg minimal_publisher    ##**Terminal 1 – C++ Publisher**
+ros2 run my_cpp_pkg minimal_subscriber   ##**Terminal 2 – C++ Subscriber**
+
+ros2 run my_cpp_pkg minimal_server       ##**Terminal 3 – C++ Service Server**
+ros2 run my_cpp_pkg minimal_client       ##**Terminal 4 – C++ Service Client**
 ```
 
 ### Build and run python package:
@@ -50,11 +61,13 @@ ros2 run my_cpp_pkg minimal_client			##**Terminal 4 – C++ Service Client**
 ```bash
 colcon build --packages-select my_py_pkg
 
+source install/setup.bash
+
 ros2 run my_py_pkg minimal_publisher 	##**Terminal 1 – Python Publisher**
 ros2 run my_py_pkg minimal_subscriber   ##**Terminal 2 – Python Subscriber**
 
-ros2 run my_py_pkg minimal_server		##**Terminal 3 – Python Service Server**
-ros2 run my_py_pkg minimal_client		##**Terminal 4 – Python Service Client**
+ros2 run my_py_pkg minimal_server	##**Terminal 3 – Python Service Server**
+ros2 run my_py_pkg minimal_client	##**Terminal 4 – Python Service Client**
 ```
 
 ## Technologies Used
