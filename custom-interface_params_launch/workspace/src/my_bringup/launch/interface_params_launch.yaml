@@ -1,0 +1,25 @@
+%YAML 1.2
+---
+launch:
+  - node:
+      pkg: "interface_params_launch"
+      exec: "acc_publisher"
+      name: "publisher"
+      namespace: "ns_acc_pub_sub"
+
+  - node:
+      pkg: "interface_params_launch"
+      exec: "acc_subscriber"
+      name: "subscriber_1"
+
+  - node:
+      pkg: "interface_params_launch"
+      exec: "acc_subscriber"
+      name: "subscriber_2"
+      namespace: "ns_acc_pub_sub"
+
+  - node:
+      pkg: "interface_params_launch"
+      exec: "acc_subscriber"
+      name: "subscriber_3"
+      namespace: "ns_acc_pub_sub"
