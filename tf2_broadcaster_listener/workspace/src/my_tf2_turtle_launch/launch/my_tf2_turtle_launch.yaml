@@ -1,0 +1,37 @@
+%YAML 1.2
+---
+launch:
+  - node:
+      pkg: "turtlesim"
+      exec: "turtlesim_node"
+      name: "sim"
+
+  - node:
+      pkg: "my_tf2_py"
+      exec: "tf2_turtle_broadcaster"
+      name: "broadcaster1"
+      param:
+      - name: "child"
+        value: "turtle1"
+
+  - node:
+      pkg: "my_tf2_py"
+      exec: "tf2_turtle_broadcaster"
+      name: "broadcaster2"
+      param:
+      - name: "child"
+        value: "turtle2"
+
+  - node:
+      pkg: "my_tf2_py"
+      exec: "tf2_turtle_listener"
+      name: "listener2"
+      param:
+      - name: "leader"
+        value: "turtle1"
+      - name: "follower"
+        value: "turtle2"
+
+  - executable:
+      cmd: 'ros2 service call /spawn turtlesim_msgs/srv/Spawn "{x: 2.0, y: 1.0, theta: 3.14}"'
+      name: "turtle2"
