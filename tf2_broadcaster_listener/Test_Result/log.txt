@@ -1,0 +1,56 @@
+himap@Himachalam:~/ros2_turtle_train/workspace$ ros2 launch my_tf2_turtle_launch my_tf2_turtle_launch.yaml 
+[INFO] [launch]: All log files can be found below /home/himap/.ros/log/2026-12-10-09-36-35-609130-Himachalam-15068
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [turtlesim_node-1]: process started with pid [15096]
+[INFO] [tf2_turtle_broadcaster-2]: process started with pid [15097]
+[INFO] [tf2_turtle_broadcaster-3]: process started with pid [15098]
+[INFO] [tf2_turtle_listener-4]: process started with pid [15099]
+[INFO] [turtle2-5]: process started with pid [15100]
+[turtlesim_node-1] [INFO] [1796891796.525615371] [sim]: Starting turtlesim with node name /sim
+[turtlesim_node-1] [INFO] [1796891796.573530593] [sim]: Spawning turtle [turtle1] at x=[5.544445], y=[5.544445], theta=[0.000000]
+[tf2_turtle_broadcaster-2] [INFO] [1796891798.860867926] [broadcaster1]: Transform broadcaster started: world to turtle1
+[tf2_turtle_listener-4] [INFO] [1796891798.861045006] [listener2]: Follower started: turtle2 following turtle1
+[tf2_turtle_listener-4] [WARN] [1796891798.906748978] [listener2]: Could not transform: "turtle2" passed to lookupTransform argument target_frame does not exist. 
+[tf2_turtle_broadcaster-3] [INFO] [1796891798.922194501] [broadcaster2]: Transform broadcaster started: world to turtle2
+[turtlesim_node-1] [INFO] [1796891800.256403119] [sim]: Spawning turtle [turtle2] at x=[2.000000], y=[1.000000], theta=[3.140000]
+[INFO] [turtle2-5]: process has finished cleanly [pid 15100]
+[turtlesim_node-1] [WARN] [1796891849.117022045] [sim]: Oh no! I hit the wall! (Clamping from [x=-0.013623, y=4.053403])
+[turtlesim_node-1] [WARN] [1796891849.133209690] [sim]: Oh no! I hit the wall! (Clamping from [x=-0.031802, y=4.049852])
+[turtlesim_node-1] [WARN] [1796891849.149119397] [sim]: Oh no! I hit the wall! (Clamping from [x=-0.031802, y=4.046300])
+[turtlesim_node-1] [WARN] [1796891849.165416950] [sim]: Oh no! I hit the wall! (Clamping from [x=-0.031802, y=4.042748])
+[turtlesim_node-1] [WARN] [1796891849.181947765] [sim]: Oh no! I hit the wall! (Clamping from [x=-0.031802, y=4.039196])
+[turtlesim_node-1] [WARN] [1796891849.197394407] [sim]: Oh no! I hit the wall! (Clamping from [x=-0.031802, y=4.035645])
+[turtlesim_node-1] [WARN] [1796891849.213057347] [sim]: Oh no! I hit the wall! (Clamping from [x=-0.031802, y=4.032093])
+[turtlesim_node-1] [WARN] [1796891849.230044008] [sim]: Oh no! I hit the wall! (Clamping from [x=-0.031802, y=4.028541])
+[turtlesim_node-1] [WARN] [1796891849.245874617] [sim]: Oh no! I hit the wall! (Clamping from [x=-0.031802, y=4.024989])
+[turtlesim_node-1] [WARN] [1796891849.263170120] [sim]: Oh no! I hit the wall! (Clamping from [x=-0.031802, y=4.021437])
+[turtlesim_node-1] [WARN] [1796891849.277176941] [sim]: Oh no! I hit the wall! (Clamping from [x=-0.031802, y=4.017886])
+[turtlesim_node-1] [WARN] [1796891849.293448320] [sim]: Oh no! I hit the wall! (Clamping from [x=-0.031802, y=4.014334])
+[turtlesim_node-1] [WARN] [1796891849.309674496] [sim]: Oh no! I hit the wall! (Clamping from [x=-0.031802, y=4.010782])
+[turtlesim_node-1] [WARN] [1796891849.326458051] [sim]: Oh no! I hit the wall! (Clamping from [x=-0.031802, y=4.007230])
+[turtlesim_node-1] [WARN] [1796891849.341528789] [sim]: Oh no! I hit the wall! (Clamping from [x=-0.031802, y=4.003679])
+[turtlesim_node-1] [WARN] [1796891849.358510041] [sim]: Oh no! I hit the wall! (Clamping from [x=-0.031802, y=4.000127])
+[turtlesim_node-1] [WARN] [1796891849.373576819] [sim]: Oh no! I hit the wall! (Clamping from [x=-0.031802, y=3.996575])
+[turtlesim_node-1] [WARN] [1796891849.389710525] [sim]: Oh no! I hit the wall! (Clamping from [x=-0.031802, y=3.993023])
+[turtlesim_node-1] [WARN] [1796891849.405233562] [sim]: Oh no! I hit the wall! (Clamping from [x=-0.031802, y=3.989471])
+[turtlesim_node-1] [WARN] [1796891849.421921236] [sim]: Oh no! I hit the wall! (Clamping from [x=-0.031802, y=3.985920])
+[turtlesim_node-1] [WARN] [1796891849.437485031] [sim]: Oh no! I hit the wall! (Clamping from [x=-0.031802, y=3.982368])
+[turtlesim_node-1] [WARN] [1796891849.454138306] [sim]: Oh no! I hit the wall! (Clamping from [x=-0.031802, y=3.978816])
+[turtlesim_node-1] [WARN] [1796891849.473542302] [sim]: Oh no! I hit the wall! (Clamping from [x=-0.031802, y=3.975264])
+[turtlesim_node-1] [WARN] [1796891849.485027966] [sim]: Oh no! I hit the wall! (Clamping from [x=-0.031802, y=3.971713])
+[turtlesim_node-1] [WARN] [1796891849.502398022] [sim]: Oh no! I hit the wall! (Clamping from [x=-0.031802, y=3.968161])
+[turtlesim_node-1] [WARN] [1796891849.517248027] [sim]: Oh no! I hit the wall! (Clamping from [x=-0.031802, y=3.964609])
+[turtlesim_node-1] [WARN] [1796891849.534087846] [sim]: Oh no! I hit the wall! (Clamping from [x=-0.031802, y=3.961057])
+[turtlesim_node-1] [WARN] [1796891849.549231218] [sim]: Oh no! I hit the wall! (Clamping from [x=-0.031802, y=3.957506])
+[turtlesim_node-1] [WARN] [1796891849.566475946] [sim]: Oh no! I hit the wall! (Clamping from [x=-0.031802, y=3.953954])
+[turtlesim_node-1] [WARN] [1796891849.582041776] [sim]: Oh no! I hit the wall! (Clamping from [x=-0.031802, y=3.950402])
+[turtlesim_node-1] [WARN] [1796891849.597222568] [sim]: Oh no! I hit the wall! (Clamping from [x=-0.031802, y=3.946850])
+[turtlesim_node-1] [WARN] [1796891849.613149093] [sim]: Oh no! I hit the wall! (Clamping from [x=-0.031802, y=3.943298])
+[turtlesim_node-1] [WARN] [1796891849.630060295] [sim]: Oh no! I hit the wall! (Clamping from [x=-0.031802, y=3.939747])
+^C[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[turtlesim_node-1] [INFO] [1796891914.445191957] [rclcpp]: signal_handler(signum=2)
+[INFO] [turtlesim_node-1]: process has finished cleanly [pid 15096]
+[INFO] [tf2_turtle_listener-4]: process has finished cleanly [pid 15099]
+[INFO] [tf2_turtle_broadcaster-2]: process has finished cleanly [pid 15097]
+[INFO] [tf2_turtle_broadcaster-3]: process has finished cleanly [pid 15098]
+himap@Himachalam:~/ros2_turtle_train/workspace$ 
