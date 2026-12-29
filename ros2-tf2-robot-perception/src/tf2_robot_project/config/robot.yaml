@@ -1,0 +1,7 @@
+simulator:
+  ros__parameters:
+    speed: 0.2
+    side_length: 1.0
+    publish_rate: 10.0
+    camera_hz: 2.0
+    optical_xyz: [0.0, 0.0, 2.0]

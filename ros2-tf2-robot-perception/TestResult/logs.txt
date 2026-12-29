@@ -1,0 +1,619 @@
+Launch and verify the complete application
+
+Terminal 1 – Start the application
+-------------------------------------------------------
+export ROS_DOMAIN_ID=38
+
+ros2 launch tf2_robot_project tf2_robot.launch.py
+
+Terminal 2 – Verify active nodes
+-------------------------------------------------------
+export ROS_DOMAIN_ID=38
+
+ros2 node list
+-----------------
+himap@Himachalam:~/tf2_mobile_robot_project$ ros2 node list
+/joint_state_publisher
+/perception
+/robot_state_publisher
+/rviz
+/simulator
+/transform_listener_impl_6243671d80f0
+himap@Himachalam:~/tf2_mobile_robot_project$ 
+
+ros2 topic list
+--------------------
+himap@Himachalam:~/tf2_mobile_robot_project$ ros2 topic list
+/camera/object_position
+/joint_states
+/odom/object_position
+/parameter_events
+/robot/object_position
+/robot/path
+/robot_description
+/rosout
+/tf
+/tf_static
+/visualization_marker
+/visualization_marker_array
+himap@Himachalam:~/tf2_mobile_robot_project$ 
+
+-------------------------------------------------------
+Functional testing
+-------------------------------------------------------
+Test case 1 – Verify static camera transformation
+
+ros2 run tf2_ros tf2_echo base_link camera_link
+-------------------------------------------------------
+himap@Himachalam:~/tf2_mobile_robot_project$ ros2 run tf2_ros tf2_echo base_link camera_link
+[INFO] [1798559992.071601391] [tf2_echo]: Waiting for transform base_link ->  camera_link: Invalid frame ID "base_link" passed to canTransform argument target_frame - frame does not exist
+At time 0.0
+- Translation: [0.300, 0.000, 0.150]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, 0.383, 0.924]
+- Rotation: in RPY (radian) [0.000, -0.000, 0.785]
+- Rotation: in RPY (degree) [0.000, -0.000, 45.000]
+- Matrix:
+  0.707 -0.707  0.000  0.300
+  0.707  0.707  0.000  0.000
+  0.000  0.000  1.000  0.150
+  0.000  0.000  0.000  1.000
+At time 0.0
+- Translation: [0.300, 0.000, 0.150]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, 0.383, 0.924]
+- Rotation: in RPY (radian) [0.000, -0.000, 0.785]
+- Rotation: in RPY (degree) [0.000, -0.000, 45.000]
+- Matrix:
+  0.707 -0.707  0.000  0.300
+  0.707  0.707  0.000  0.000
+  0.000  0.000  1.000  0.150
+  0.000  0.000  0.000  1.000
+At time 0.0
+- Translation: [0.300, 0.000, 0.150]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, 0.383, 0.924]
+- Rotation: in RPY (radian) [0.000, -0.000, 0.785]
+- Rotation: in RPY (degree) [0.000, -0.000, 45.000]
+- Matrix:
+  0.707 -0.707  0.000  0.300
+  0.707  0.707  0.000  0.000
+  0.000  0.000  1.000  0.150
+  0.000  0.000  0.000  1.000
+^C[ros2run]: Received signal:  Interrupt
+[INFO] [1798559995.278321829] [rclcpp]: signal_handler(signum=2)
+himap@Himachalam:~/tf2_mobile_robot_project$ 
+-------------------------------------------------------
+
+Test case 2 – Verify camera optical transformation
+
+ros2 run tf2_ros tf2_echo camera_link camera_optical_frame
+-------------------------------------------------------
+himap@Himachalam:~/tf2_mobile_robot_project$ ros2 run tf2_ros tf2_echo camera_link camera_optical_frame
+[INFO] [1798560058.658883506] [tf2_echo]: Waiting for transform camera_link ->  camera_optical_frame: Invalid frame ID "camera_link" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798560060.557912791] [tf2_echo]: Waiting for transform camera_link ->  camera_optical_frame: Invalid frame ID "camera_link" passed to canTransform argument target_frame - frame does not exist
+At time 0.0
+- Translation: [0.000, 0.000, 0.000]
+- Rotation: in Quaternion (xyzw) [-0.500, 0.500, -0.500, 0.500]
+- Rotation: in RPY (radian) [-1.571, -0.000, -1.571]
+- Rotation: in RPY (degree) [-90.000, -0.000, -90.000]
+- Matrix:
+ -0.000 -0.000  1.000  0.000
+ -1.000 -0.000 -0.000  0.000
+  0.000 -1.000 -0.000  0.000
+  0.000  0.000  0.000  1.000
+At time 0.0
+- Translation: [0.000, 0.000, 0.000]
+- Rotation: in Quaternion (xyzw) [-0.500, 0.500, -0.500, 0.500]
+- Rotation: in RPY (radian) [-1.571, -0.000, -1.571]
+- Rotation: in RPY (degree) [-90.000, -0.000, -90.000]
+- Matrix:
+ -0.000 -0.000  1.000  0.000
+ -1.000 -0.000 -0.000  0.000
+  0.000 -1.000 -0.000  0.000
+  0.000  0.000  0.000  1.000
+At time 0.0
+- Translation: [0.000, 0.000, 0.000]
+- Rotation: in Quaternion (xyzw) [-0.500, 0.500, -0.500, 0.500]
+- Rotation: in RPY (radian) [-1.571, -0.000, -1.571]
+- Rotation: in RPY (degree) [-90.000, -0.000, -90.000]
+- Matrix:
+ -0.000 -0.000  1.000  0.000
+ -1.000 -0.000 -0.000  0.000
+  0.000 -1.000 -0.000  0.000
+  0.000  0.000  0.000  1.000
+At time 0.0
+- Translation: [0.000, 0.000, 0.000]
+- Rotation: in Quaternion (xyzw) [-0.500, 0.500, -0.500, 0.500]
+- Rotation: in RPY (radian) [-1.571, -0.000, -1.571]
+- Rotation: in RPY (degree) [-90.000, -0.000, -90.000]
+- Matrix:
+ -0.000 -0.000  1.000  0.000
+ -1.000 -0.000 -0.000  0.000
+  0.000 -1.000 -0.000  0.000
+  0.000  0.000  0.000  1.000
+^C[INFO] [1798560065.106571439] [rclcpp]: signal_handler(signum=2)
+[ros2run]: Received signal:  Interrupt
+[INFO] [1798560065.109088289] [rclcpp]: signal_handler(signum=2)
+himap@Himachalam:~/tf2_mobile_robot_project$ 
+
+-------------------------------------------------------
+Test case 3 – Verify dynamic robot movement
+
+ros2 run tf2_ros tf2_echo odom base_link
+-------------------------------------------------------
+himap@Himachalam:~/tf2_mobile_robot_project$ ros2 run tf2_ros tf2_echo odom base_link
+[INFO] [1798560148.284393081] [tf2_echo]: Waiting for transform odom ->  base_link: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+At time 1798560149.147814442
+- Translation: [0.800, 1.000, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, 1.000, 0.000]
+- Rotation: in RPY (radian) [0.000, -0.000, 3.142]
+- Rotation: in RPY (degree) [0.000, -0.000, 180.000]
+- Matrix:
+ -1.000 -0.000  0.000  0.800
+  0.000 -1.000  0.000  1.000
+  0.000  0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 1798560150.147820228
+- Translation: [0.600, 1.000, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, 1.000, 0.000]
+- Rotation: in RPY (radian) [0.000, -0.000, 3.142]
+- Rotation: in RPY (degree) [0.000, -0.000, 180.000]
+- Matrix:
+ -1.000 -0.000  0.000  0.600
+  0.000 -1.000  0.000  1.000
+  0.000  0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 1798560151.151370016
+- Translation: [0.399, 1.000, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, 1.000, 0.000]
+- Rotation: in RPY (radian) [0.000, -0.000, 3.142]
+- Rotation: in RPY (degree) [0.000, -0.000, 180.000]
+- Matrix:
+ -1.000 -0.000  0.000  0.399
+  0.000 -1.000  0.000  1.000
+  0.000  0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 1798560152.147920939
+- Translation: [0.200, 1.000, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, 1.000, 0.000]
+- Rotation: in RPY (radian) [0.000, -0.000, 3.142]
+- Rotation: in RPY (degree) [0.000, -0.000, 180.000]
+- Matrix:
+ -1.000 -0.000  0.000  0.200
+  0.000 -1.000  0.000  1.000
+  0.000  0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 1798560153.147885570
+- Translation: [0.000, 1.000, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, -0.707, 0.707]
+- Rotation: in RPY (radian) [0.000, 0.000, -1.571]
+- Rotation: in RPY (degree) [0.000, 0.000, -90.000]
+- Matrix:
+  0.000  1.000  0.000  0.000
+ -1.000  0.000 -0.000  1.000
+ -0.000  0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 1798560154.148087719
+- Translation: [0.000, 0.800, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, -0.707, 0.707]
+- Rotation: in RPY (radian) [0.000, 0.000, -1.571]
+- Rotation: in RPY (degree) [0.000, 0.000, -90.000]
+- Matrix:
+  0.000  1.000  0.000  0.000
+ -1.000  0.000 -0.000  0.800
+ -0.000  0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 1798560155.147819947
+- Translation: [0.000, 0.600, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, -0.707, 0.707]
+- Rotation: in RPY (radian) [0.000, 0.000, -1.571]
+- Rotation: in RPY (degree) [0.000, 0.000, -90.000]
+- Matrix:
+  0.000  1.000  0.000  0.000
+ -1.000  0.000 -0.000  0.600
+ -0.000  0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 1798560156.150956157
+- Translation: [0.000, 0.399, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, -0.707, 0.707]
+- Rotation: in RPY (radian) [0.000, 0.000, -1.571]
+- Rotation: in RPY (degree) [0.000, 0.000, -90.000]
+- Matrix:
+  0.000  1.000  0.000  0.000
+ -1.000  0.000 -0.000  0.399
+ -0.000  0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 1798560157.149520772
+- Translation: [0.000, 0.200, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, -0.707, 0.707]
+- Rotation: in RPY (radian) [0.000, 0.000, -1.571]
+- Rotation: in RPY (degree) [0.000, 0.000, -90.000]
+- Matrix:
+  0.000  1.000  0.000  0.000
+ -1.000  0.000 -0.000  0.200
+ -0.000  0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+^C[INFO] [1798560157.736928906] [rclcpp]: signal_handler(signum=2)
+[ros2run]: Received signal:  Interrupt
+[INFO] [1798560157.738209027] [rclcpp]: signal_handler(signum=2)
+himap@Himachalam:~/tf2_mobile_robot_project$ 
+
+-------------------------------------------------------
+Test case 4 – Verify camera object publisher
+
+ros2 topic echo /camera/object_position --once
+-------------------------------------------------------
+himap@Himachalam:~/tf2_mobile_robot_project$ ros2 topic echo /camera/object_position --once
+A message was lost!!!
+        total count change:6
+        total count: 6---
+header:
+  stamp:
+    sec: 1798560276
+    nanosec: 648373084
+  frame_id: camera_optical_frame
+point:
+  x: 0.0
+  y: 0.0
+  z: 2.0
+---
+himap@Himachalam:~/tf2_mobile_robot_project$ 
+
+-------------------------------------------------------
+Test case 5 – Verify robot-relative coordinates
+
+ros2 topic echo /robot/object_position --once
+-------------------------------------------------------
+himap@Himachalam:~/tf2_mobile_robot_project$ ros2 topic echo /robot/object_position --once
+header:
+  stamp:
+    sec: 1798560333
+    nanosec: 647793419
+  frame_id: base_link
+point:
+  x: 1.7142135623767036
+  y: 1.4142135623694867
+  z: 0.1499999999897935
+---
+himap@Himachalam:~/tf2_mobile_robot_project$ 
+
+-------------------------------------------------------
+Test case 6 – Verify odometry-relative coordinates
+
+ros2 topic echo /odom/object_position
+-------------------------------------------------------
+himap@Himachalam:~/tf2_mobile_robot_project$ ros2 topic echo /odom/object_position
+header:
+  stamp:
+    sec: 1798560440
+    nanosec: 647951448
+  frame_id: odom
+point:
+  x: 2.214333613576703
+  y: 1.4142135623694867
+  z: 0.1499999999897935
+---
+header:
+  stamp:
+    sec: 1798560441
+    nanosec: 148164583
+  frame_id: odom
+point:
+  x: 2.3143762405766966
+  y: 1.4142135623694867
+  z: 0.1499999999897935
+---
+header:
+  stamp:
+    sec: 1798560441
+    nanosec: 647916736
+  frame_id: odom
+point:
+  x: 2.4143266711767
+  y: 1.4142135623694867
+  z: 0.1499999999897935
+---
+header:
+  stamp:
+    sec: 1798560442
+    nanosec: 147820068
+  frame_id: odom
+point:
+  x: 2.5143073375767147
+  y: 1.4142135623694867
+  z: 0.1499999999897935
+---
+header:
+  stamp:
+    sec: 1798560442
+    nanosec: 647934534
+  frame_id: odom
+point:
+  x: 2.61433023077672
+  y: 1.4142135623694867
+  z: 0.1499999999897935
+---
+header:
+  stamp:
+    sec: 1798560443
+    nanosec: 150582990
+  frame_id: odom
+point:
+  x: -0.41421356236948625
+  y: 1.7148599219767153
+  z: 0.1499999999897935
+---
+header:
+  stamp:
+    sec: 1798560443
+    nanosec: 647871571
+  frame_id: odom
+point:
+  x: -0.41421356236948625
+  y: 1.814317638176708
+  z: 0.1499999999897935
+---
+^Chimap@Himachalam:~/tf2_mobile_robot_project$ 
+
+-------------------------------------------------------
+Execute the integration test
+
+Terminal 1:
+export ROS_DOMAIN_ID=38
+
+ros2 launch tf2_robot_project \
+    tf2_robot.launch.py \
+    use_rviz:=false
+
+Terminal 2:
+export ROS_DOMAIN_ID=38
+
+ros2 run tf2_robot_project verify
+
+himap@Himachalam:~/tf2_mobile_robot_project$ ros2 run tf2_robot_project verify
+PASS: 3 matched detections, base and odom math, moving path and both markers
+himap@Himachalam:~/tf2_mobile_robot_project$ 
+
+-------------------------------------------------------
+ROS 2 bag recording and playback
+
+Terminal 1: ros2 launch tf2_robot_project tf2_robot.launch.py 
+
+Terminal 2: 
+ros2 bag record \
+    -o square_run \
+    --topics \
+    /tf \
+    /camera/object_position
+
+Note. Allow the application to run for approximately 25–30 seconds so it completes at least one square.
+
+-------------------------------------------------------
+Inspect the recorded bag
+
+ros2 bag info square_run
+
+Terminal : ros2 launch tf2_robot_project \
+    tf2_robot.launch.py \
+    replay:=true
+	
+Terminal 2: ros2 bag play square_run --clock
+
+-------------------------------------------------------
+Performance monitoring:
+
+himap@Himachalam:~/tf2_mobile_robot_project$ ros2 topic hz /tf
+average rate: 20.332
+        min: 0.033s max: 0.071s std dev: 0.01609s window: 19
+average rate: 20.166
+        min: 0.029s max: 0.071s std dev: 0.01658s window: 39
+average rate: 20.068
+        min: 0.029s max: 0.071s std dev: 0.01648s window: 59
+average rate: 20.079
+        min: 0.029s max: 0.071s std dev: 0.01643s window: 79
+average rate: 20.067
+        min: 0.029s max: 0.071s std dev: 0.01649s window: 99
+^Chimap@Himachalam:~/tf2_mobile_robot_project$ ros2 topic hz /camera/object_position
+average rate: 2.001
+        min: 0.500s max: 0.500s std dev: 0.00000s window: 1
+average rate: 2.000
+        min: 0.500s max: 0.501s std dev: 0.00041s window: 3
+average rate: 2.000
+        min: 0.499s max: 0.501s std dev: 0.00076s window: 5
+average rate: 2.000
+        min: 0.499s max: 0.501s std dev: 0.00071s window: 7
+average rate: 2.000
+        min: 0.499s max: 0.501s std dev: 0.00067s window: 9
+average rate: 2.000
+        min: 0.499s max: 0.501s std dev: 0.00064s window: 11
+average rate: 2.000
+        min: 0.497s max: 0.503s std dev: 0.00129s window: 13
+average rate: 2.000
+        min: 0.497s max: 0.503s std dev: 0.00123s window: 15
+average rate: 2.000
+        min: 0.497s max: 0.503s std dev: 0.00118s window: 17
+average rate: 2.000
+        min: 0.497s max: 0.503s std dev: 0.00114s window: 19
+average rate: 2.000
+        min: 0.497s max: 0.503s std dev: 0.00108s window: 21
+average rate: 2.000
+        min: 0.497s max: 0.503s std dev: 0.00104s window: 23
+average rate: 2.000
+        min: 0.497s max: 0.503s std dev: 0.00101s window: 25
+average rate: 2.000
+        min: 0.497s max: 0.503s std dev: 0.00098s window: 27
+average rate: 2.000
+        min: 0.497s max: 0.503s std dev: 0.00096s window: 29
+average rate: 2.000
+        min: 0.497s max: 0.503s std dev: 0.00093s window: 31
+average rate: 2.000
+        min: 0.497s max: 0.503s std dev: 0.00091s window: 33
+average rate: 2.000
+        min: 0.497s max: 0.503s std dev: 0.00089s window: 35
+average rate: 2.000
+        min: 0.497s max: 0.503s std dev: 0.00087s window: 37
+average rate: 2.000
+        min: 0.497s max: 0.503s std dev: 0.00085s window: 39
+^Chimap@Himachalam:~/tf2_mobile_robot_project$ 
+himap@Himachalam:~/tf2_mobile_robot_project$ ros2 topic hz /robot/object_position
+average rate: 1.959
+        min: 0.501s max: 0.520s std dev: 0.00982s window: 2
+average rate: 2.000
+        min: 0.480s max: 0.520s std dev: 0.01430s window: 4
+average rate: 2.000
+        min: 0.478s max: 0.521s std dev: 0.01576s window: 7
+average rate: 1.991
+        min: 0.478s max: 0.521s std dev: 0.01526s window: 9
+average rate: 1.993
+        min: 0.478s max: 0.521s std dev: 0.01383s window: 11
+average rate: 1.994
+        min: 0.478s max: 0.521s std dev: 0.01505s window: 13
+^Chimap@Himachalam:~/tf2_mobile_robot_project$ ros2 topic hz /robot/path
+average rate: 10.001
+        min: 0.095s max: 0.104s std dev: 0.00285s window: 9
+average rate: 10.050
+        min: 0.092s max: 0.104s std dev: 0.00305s window: 19
+average rate: 10.029
+        min: 0.092s max: 0.104s std dev: 0.00252s window: 29
+average rate: 10.018
+        min: 0.092s max: 0.104s std dev: 0.00224s window: 39
+^Chimap@Himachalam:~/tf2_mobile_robot_project$ ros2 topic bw /robot/path
+WARNING: topic [/robot/path] does not appear to be published yet
+Subscribed to [/robot/path]
+455.83 KB/s from 4 messages
+        Message size mean: 40.03 KB min: 40.03 KB max: 40.03 KB
+414.57 KB/s from 14 messages
+        Message size mean: 40.03 KB min: 40.03 KB max: 40.03 KB
+408.42 KB/s from 24 messages
+        Message size mean: 40.03 KB min: 40.03 KB max: 40.03 KB
+405.93 KB/s from 34 messages
+        Message size mean: 40.03 KB min: 40.03 KB max: 40.03 KB
+himap@Himachalam:~/tf2_mobile_robot_project$ ros2 run tf2_ros tf2_monitor \ \
+    odom base_link
+[INFO] [1798562484.183018619] [tf2_monitor_main]: Waiting for transform odom ->  base_link: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798562485.183897525] [tf2_monitor_main]: Waiting for transform odom ->  base_link: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+Gathering data on odom -> base_link for 10 seconds...
+
+
+
+RESULTS: for odom to base_link
+Chain is: odom -> base_link
+Net delay     avg = 0.0154178: max = 0.0843313
+
+Frames:
+Frame: base_link, published by <no authority available>, Average Delay: 0.0008137, Max Delay: 0.00429702
+
+All Broadcasters:
+Node: <no authority available> 20.1963 Hz, Average Delay: 0.720034 Max Delay: 151.739
+^C[INFO] [1798562502.256558013] [rclcpp]: signal_handler(signum=2)
+[ros2run]: Received signal:  Interrupt
+[INFO] [1798562502.258426346] [rclcpp]: signal_handler(signum=2)
+himap@Himachalam:~/tf2_mobile_robot_project$ ps -eo pid,comm,%cpu,%mem,args \
+    --sort=-%cpu
+    PID COMMAND         %CPU %MEM COMMAND
+  37812 rviz2           62.9  5.9 /opt/ros/lyrical/lib/rviz2/rviz2 -d /home/himap/tf2_mobile_robot_project/install
+  37811 perception      10.6  2.2 /usr/bin/python3 /home/himap/tf2_mobile_robot_project/install/tf2_robot_project/
+   5075 MainThread       4.6 17.9 /home/himap/.vscode-server/bin/5333c1dd678257d8b3d71cbd683e0923ad2d3d0d/node --d
+  37810 simulator        2.0  2.1 /usr/bin/python3 /home/himap/tf2_mobile_robot_project/install/tf2_robot_project/
+  37809 joint_state_pub  1.7  2.1 /usr/bin/python3 /opt/ros/lyrical/lib/joint_state_publisher/joint_state_publishe
+   5421 MainThread       1.2 21.3 /home/himap/.vscode-server/bin/5333c1dd678257d8b3d71cbd683e0923ad2d3d0d/node /ho
+   2792 MainThread       0.8  3.7 /home/himap/.vscode-server/bin/5333c1dd678257d8b3d71cbd683e0923ad2d3d0d/node /ho
+  37788 ros2             0.7  1.5 /usr/bin/python3 /opt/ros/lyrical/bin/ros2 launch tf2_robot_project tf2_robot.la
+  37808 robot_state_pub  0.7  0.9 /opt/ros/lyrical/lib/robot_state_publisher/robot_state_publisher --ros-args --pa
+   2886 MainThread       0.5  4.8 /home/himap/.vscode-server/bin/5333c1dd678257d8b3d71cbd683e0923ad2d3d0d/node /ho
+   2816 MainThread       0.4  2.1 /home/himap/.vscode-server/bin/5333c1dd678257d8b3d71cbd683e0923ad2d3d0d/node /ho
+   5142 pet              0.2  0.1 /home/himap/.vscode-server/extensions/ms-python.python-2026.14.0-linux-x64/pytho
+  23101 MainThread       0.2  1.7 /home/himap/.vscode-server/bin/5333c1dd678257d8b3d71cbd683e0923ad2d3d0d/node -e 
+  23086 MainThread       0.2  1.7 /home/himap/.vscode-server/bin/5333c1dd678257d8b3d71cbd683e0923ad2d3d0d/node -e 
+  27926 python3          0.2  2.0 /usr/bin/python3 -c from ros2cli.daemon.daemonize import main; main() --name ros
+    390 containerd       0.2  1.1 /usr/bin/containerd
+   1078 containerd       0.2  1.1 /snap/docker/3681/bin/containerd --config /run/snap.docker/containerd/containerd
+   2958 copilot-runtime  0.1  3.9 /home/himap/.vscode-server/bin/5333c1dd678257d8b3d71cbd683e0923ad2d3d0d/node_mod
+  23100 Relay(23101)     0.1  0.0 /init
+    308 dockerd          0.1  2.4 dockerd --group docker --exec-root=/run/snap.docker --data-root=/var/snap/docker
+    311 snapd            0.1  1.0 /usr/lib/snapd/snapd
+    524 dockerd          0.0  2.0 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+   5062 MainThread       0.0  2.1 /home/himap/.vscode-server/bin/5333c1dd678257d8b3d71cbd683e0923ad2d3d0d/node /ho
+  23085 Relay(23086)     0.0  0.0 /init
+     94 systemd-udevd    0.0  0.3 /usr/lib/systemd/systemd-udevd
+    220 snapfuse         0.0  0.3 snapfuse /var/lib/snapd/snaps/docker_3681.snap /snap/docker/3681 -o ro,nodev,all
+      1 systemd          0.0  0.3 /sbin/init
+    320 wsl-pro-service  0.0  0.3 /usr/libexec/wsl-pro-service
+    205 snapfuse         0.0  0.2 snapfuse /var/lib/snapd/snaps/core24_2307.snap /snap/core24/2307 -o ro,nodev,all
+     48 systemd-journal  0.0  0.4 /usr/lib/systemd/systemd-journald
+  10574 bash             0.0  0.1 /bin/bash --init-file /home/himap/.vscode-server/bin/5333c1dd678257d8b3d71cbd683
+    302 dbus-daemon      0.0  0.1 @dbus-daemon --system --address=systemd: --nofork --nopidfile --systemd-activati
+    332 rsyslogd         0.0  0.1 /usr/sbin/rsyslogd -n -iNONE
+      2 init-systemd(Ub  0.0  0.0 /init
+    306 lttng-sessiond   0.0  0.2 /usr/bin/lttng-sessiond
+    996 systemd          0.0  0.3 /usr/lib/systemd/systemd --user
+   5612 bash             0.0  0.1 /bin/bash --init-file /home/himap/.vscode-server/bin/5333c1dd678257d8b3d71cbd683
+    313 systemd-logind   0.0  0.2 /usr/lib/systemd/systemd-logind
+    385 unattended-upgr  0.0  0.8 /usr/bin/python3 /usr/share/unattended-upgrades/unattended-upgrade-shutdown --wa
+     90 systemd-resolve  0.0  0.3 /usr/lib/systemd/systemd-resolved
+    260 snapfuse         0.0  0.1 snapfuse /var/lib/snapd/snaps/ubuntu-desktop-installer_1286.snap /snap/ubuntu-de
+   5398 bash             0.0  0.1 /bin/bash --init-file /home/himap/.vscode-server/bin/5333c1dd678257d8b3d71cbd683
+   3218 dbus-daemon      0.0  0.1 /usr/bin/dbus-daemon --session --address=systemd: --nofork --nopidfile --systemd
+    195 snapfuse         0.0  0.1 snapfuse /var/lib/snapd/snaps/core22_3177.snap /snap/core22/3177 -o ro,nodev,all
+    301 cron             0.0  0.0 /usr/sbin/cron -f -P
+      6 init             0.0  0.0 plan9 --control-socket 7 --log-level 4 --server-fd 8 --pipe-fd 10 --log-truncate
+   5363 bash             0.0  0.1 /bin/bash --init-file /home/himap/.vscode-server/bin/5333c1dd678257d8b3d71cbd683
+    948 bash             0.0  0.0 -bash
+   2780 Relay(2781)      0.0  0.0 /init
+   2781 sh               0.0  0.0 sh -c "$VSCODE_WSL_EXT_LOCATION/scripts/wslServer.sh" 5333c1dd678257d8b3d71cbd68
+   1023 bash             0.0  0.1 -bash
+    949 login            0.0  0.1 login -- himap
+    384 agetty           0.0  0.0 /usr/sbin/agetty --noreset --noclear --issue-file=/etc/issue:/etc/issue.d:/run/i
+    379 agetty           0.0  0.0 /usr/sbin/agetty --noreset --noclear --issue-file=/etc/issue:/etc/issue.d:/run/i
+    240 snapfuse         0.0  0.0 snapfuse /var/lib/snapd/snaps/go_11438.snap /snap/go/11438 -o ro,nodev,allow_oth
+    249 snapfuse         0.0  0.0 snapfuse /var/lib/snapd/snaps/snapd_28332.snap /snap/snapd/28332 -o ro,nodev,all
+    192 snapfuse         0.0  0.0 snapfuse /var/lib/snapd/snaps/bare_5.snap /snap/bare/5 -o ro,nodev,allow_other,s
+    196 snapfuse         0.0  0.0 snapfuse /var/lib/snapd/snaps/core22_2411.snap /snap/core22/2411 -o ro,nodev,all
+    208 snapfuse         0.0  0.0 snapfuse /var/lib/snapd/snaps/core24_1643.snap /snap/core24/1643 -o ro,nodev,all
+    223 snapfuse         0.0  0.0 snapfuse /var/lib/snapd/snaps/docker_3618.snap /snap/docker/3618 -o ro,nodev,all
+    232 snapfuse         0.0  0.0 snapfuse /var/lib/snapd/snaps/go_11411.snap /snap/go/11411 -o ro,nodev,allow_oth
+    239 snapfuse         0.0  0.0 snapfuse /var/lib/snapd/snaps/gtk-common-themes_1535.snap /snap/gtk-common-theme
+    250 snapfuse         0.0  0.0 snapfuse /var/lib/snapd/snaps/snapd_26865.snap /snap/snapd/26865 -o ro,nodev,all
+    257 snapfuse         0.0  0.0 snapfuse /var/lib/snapd/snaps/ubuntu-desktop-installer_1276.snap /snap/ubuntu-de
+    323 lttng-runas      0.0  0.0 /usr/bin/lttng-sessiond
+    945 SessionLeader    0.0  0.0 /init
+    947 Relay(948)       0.0  0.0 /init
+    998 (sd-pam)         0.0  0.1 (sd-pam)
+   2779 SessionLeader    0.0  0.0 /init
+   2782 sh               0.0  0.0 sh /mnt/c/Users/himac/.vscode/extensions/ms-vscode-remote.remote-wsl-1.104.7/scr
+   2788 sh               0.0  0.0 sh /home/himap/.vscode-server/bin/5333c1dd678257d8b3d71cbd683e0923ad2d3d0d/bin/c
+  23084 SessionLeader    0.0  0.0 /init
+  23099 SessionLeader    0.0  0.0 /init
+  38960 sh               0.0  0.0 /bin/sh -c "/home/himap/.vscode-server/bin/5333c1dd678257d8b3d71cbd683e0923ad2d3
+  38961 cpuUsage.sh      0.0  0.0 /bin/bash /home/himap/.vscode-server/bin/5333c1dd678257d8b3d71cbd683e0923ad2d3d0
+  38965 sleep            0.0  0.1 sleep 1
+  38967 ps               0.0  0.1 ps -eo pid,comm,%cpu,%mem,args --sort=-%cpu
+himap@Himachalam:~/tf2_mobile_robot_project$ top
+top - 17:42:06 up  2:37,  1 user,  load average: 0.61, 0.81, 1.23
+Tasks:  77 total,   1 running,  76 sleeping,   0 stopped,   0 zombie
+%Cpu(s): 16.5 us,  2.0 sy,  0.0 ni, 80.9 id,  0.0 wa,  0.0 hi,  0.6 si,  0.0 st 
+MiB Mem :   3805.2 total,    294.1 free,   2751.4 used,    952.9 buff/cache     
+MiB Swap:   1024.0 total,   1009.7 free,     14.3 used.   1053.9 avail Mem 
+
+    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND                                    
+  37812 himap     20   0 2674744 231988 155780 S  52.3   6.0   2:01.16 rviz2                                      
+   5075 himap     20   0   18.3g 700868  62592 S   9.7  18.0   6:57.74 MainThread                                 
+  37811 himap     20   0 1832140  88800  42928 S   8.3   2.3   0:20.40 perception                                 
+  37810 himap     20   0 1697428  84164  40112 S   1.3   2.2   0:03.88 simulator                                  
+  37809 himap     20   0 1695972  81992  39808 S   1.0   2.1   0:03.31 joint_state_pub                            
+   2886 himap     20   0   17.7g 188528  61916 S   0.7   4.8   0:56.21 MainThread                                 
+  37808 himap     20   0 1042556  37236  28276 S   0.7   1.0   0:01.34 robot_state_pub                            
+   2816 himap     20   0 1703192  84132  50248 S   0.3   2.2   0:39.05 MainThread                                 
+  23101 himap     20   0 1417532  66808  45568 S   0.3   1.7   0:11.78 MainThread                                 
+  39034 himap     20   0    8252   5760   3840 R   0.3   0.1   0:00.02 top                                        
+himap@Himachalam:~/tf2_mobile_robot_project$ 
+
+
+
+
+
+
+
+
+
+
+
+
