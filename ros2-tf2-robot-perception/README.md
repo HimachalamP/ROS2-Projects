@@ -193,6 +193,3 @@ Replay disables the simulator and Joint State Publisher. Recorded dynamic TF inc
 | Nodes are missing | Source the workspace in every terminal and compare `printenv ROS_DOMAIN_ID` |
 | Robot appears stationary | Set RViz2 Fixed Frame to `odom` and inspect `ros2 run tf2_ros tf2_echo odom base_link` |
 | Camera point looks wrong | Check `ros2 run tf2_ros tf2_echo base_link camera_link` for the 45° yaw |
-| No markers | Inspect `ros2 topic echo /visualization_marker --once` and enable the Marker display |
-| Unexpected TF jumps | Stop older broadcasters and inspect `ros2 topic info /tf --verbose` |
-| Replay is idle | Confirm the bag is playing with `--clock` and check `ros2 topic echo /clock --once` |
